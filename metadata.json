@@ -1,0 +1,33 @@
+{
+  "gallery_id": "gallery-018",
+  "source_dimensions": [
+    58110,
+    35631
+  ],
+  "source_levels": [
+    [
+      58110,
+      35631
+    ],
+    [
+      29055,
+      17815
+    ],
+    [
+      14527,
+      8907
+    ],
+    [
+      7263,
+      4453
+    ],
+    [
+      3631,
+      2226
+    ]
+  ],
+  "objective_power": "20",
+  "mpp_x": "0.4875083863735199",
+  "has_label": true,
+  "jpeg_quality": 72
+}

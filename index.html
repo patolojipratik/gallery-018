@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>gallery-018</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/openseadragon/4.1.0/openseadragon.min.js"></script>
+<style>
+html,body{height:100%;margin:0;background:#111;color:#fff;font-family:system-ui,Segoe UI,sans-serif}
+#bar{height:48px;display:flex;align-items:center;gap:10px;padding:0 12px;background:#171717}
+#bar a,#bar button{color:#fff;background:#303030;border:0;border-radius:7px;padding:8px 12px;text-decoration:none;cursor:pointer}
+#title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#viewer{height:calc(100% - 48px);width:100%}
+dialog{max-width:min(92vw,850px);background:#222;color:#fff;border:1px solid #555;border-radius:12px}
+dialog img{display:block;max-width:85vw;max-height:78vh;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="bar"><a href="https://patolojipratik.github.io/galeri/">Ana galeri</a><button id="labelButton">Etiket</button><span id="title">gallery-018</span></div>
+<div id="viewer"></div><dialog id="labelDialog"><button id="closeLabel">Kapat</button><img src="label.jpg" alt="Slayt etiketi"></dialog>
+<script>
+OpenSeadragon({id:'viewer',prefixUrl:'https://cdnjs.cloudflare.com/ajax/libs/openseadragon/4.1.0/images/',tileSources:'slide.dzi',showNavigator:true,showRotationControl:true,gestureSettingsMouse:{clickToZoom:true}});
+fetch("https://patolojipratik.github.io/galeri/slides.json").then(r=>r.json()).then(items=>{const x=items.find(i=>i.gallery_id==="gallery-018");if(x) document.getElementById('title').textContent=[x.gallery_id,x.organ,x.diagnosis].filter(Boolean).join(' - ');}).catch(()=>{});
+const b=document.getElementById('labelButton'),d=document.getElementById('labelDialog'),c=document.getElementById('closeLabel');if(b&&d) b.onclick=()=>d.showModal();if(c&&d)c.onclick=()=>d.close();
+</script>
+</body></html>
